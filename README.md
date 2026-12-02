@@ -2,7 +2,7 @@
 
 基于高分辨率 RGB 图像的葡萄粒级实例分割实验项目。训练压缩优化模型以准确高效地完成 巨峰（`Kyoho`）、阳光玫瑰（`ShineMuscat`） 和 夏黑（`SummerBlack`） 三个不同品种的实例分割。
 
-## 评价指标与可视化
+## 评价指标
 
 核心评价指标：Mask mAP50-95 和 Seep CPU ONNX
 可视化：固定 `test\Kyoho_10.jpg` 和 `test\SummerBlack_20.jpg` 和 `test\SummerBlack_18.jpg` 三张不同品种图片进行推理可视化对比
@@ -18,24 +18,22 @@
 | 03  | baseline-tile-tune    | 91.1（+1.8）       | 90.6（+1.3）      |
 | 04  | baseline-tile-tune-kd | 91.3（+0.2）       | 90.6（+0.0）      |
 
-#### 可视化对比
-
 ## 环境准备与目录结构
 
 ### 依赖库安装
 
-| 依赖库        | 版本     |
-| ------------- | -------- |
-| Python        | 3.10     |
+| 依赖库        | 版本         |
+| ------------- | ------------ |
+| Python        | 3.10         |
 | PyTorch       | 2.11.0+cu128 |
 | torchvision   | 0.26.0+cu128 |
-| Opencv-python | 5.0.0.93 |
-| Ultralytics   | 8.4.215  |
-| TensorBoard   | 2.21.0   |
-| LabelMe       | 6.3.1    |
-| Torch-Pruning | 1.6.1    |
-| ONNX          | 1.23.2   |
-| ONNX Runtime  | 1.23.2   |
+| Opencv-python | 5.0.0.93     |
+| Ultralytics   | 8.4.215      |
+| TensorBoard   | 2.21.0       |
+| LabelMe       | 6.3.1        |
+| Torch-Pruning | 1.6.1        |
+| ONNX          | 1.23.2       |
+| ONNX Runtime  | 1.23.2       |
 
 安装 Poetry 2.x 后，在项目根目录执行以下命令。已有 Python 3.10 项目环境时，可以直接激活该环境。Poetry 从 PyTorch 的 CUDA 12.8 源获取 PyTorch 和 torchvision，其余依赖使用 PyPI。
 
