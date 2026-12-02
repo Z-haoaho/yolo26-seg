@@ -1,0 +1,10 @@
+model: runs/segment/Grapes_Optimization/yolo26s-seg_teacher/weights/best.pt
+data: cfgs/dataset/grapes.yaml
+format: onnx
+device: cpu
+imgsz: 640
+tile: 640
+split: val
+max_det: 1000
+nms: false # Use the NMS-free head per tile. Cross-tile NMS still runs.
+simplify: false

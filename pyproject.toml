@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "image-seg"
+version = "0.1.0"
+description = "图像实例分割模型训练优化，目前支持微调、特征蒸馏、超参数调优、通道剪枝"
+readme = "README.md"
+authors = ["Wanhao Zhang <19505921163@163.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.11"
+torch = { version = "2.11.0+cu128", source = "pytorch-cu128" }
+torchvision = { version = "0.26.0+cu128", source = "pytorch-cu128" }
+ultralytics = "8.4.215"
+opencv-python = "5.0.0.93"
+labelme = "6.3.1"
+tensorboard = "2.21.0"
+torch-pruning = "1.6.1"
+onnx = "1.23.2"
+onnxruntime = "1.23.2"
+
+[[tool.poetry.source]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+priority = "explicit"

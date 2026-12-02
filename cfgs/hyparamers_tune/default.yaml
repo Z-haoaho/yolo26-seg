@@ -1,0 +1,16 @@
+train_cfg: cfgs/fine_tuning/default.yaml
+iterations: 4
+
+space:
+  lr0: [0.0003, 0.003]
+  weight_decay: [0.0001, 0.001]
+
+overrides:
+  name: yolo26n-seg_baseline-tune
+  epochs: 5
+  warmup_epochs: 1.0
+  patience: 0
+  val: False
+  save: False
+  plots: False
+  compile: False

@@ -1,0 +1,117 @@
+# ==========================================
+# 🏷️ 1. 基础配置
+# ==========================================
+model: assets/weights/yolo26n-seg.pt
+data: cfgs/dataset/grapes.yaml
+pretrained: True
+cls_remap: True
+device: 0
+
+# 输出与保存
+project: Grapes_Optimization
+name: yolo26n-seg_baseline
+# exist_ok: False
+# save_dir: None
+save: True
+save_period: -1
+verbose: True
+plots: True
+
+# 部署/导出相关
+quantize: None
+# profile: False
+# ==========================================
+# ⚙️ 2. 核心训练参数
+# ==========================================
+epochs: 50
+# time: None
+patience: 20
+batch: 8
+imgsz: 640
+resume: False
+fraction: 1.0
+freeze: 0
+
+# 验证与推理
+val: True
+split: val
+max_det: 1000
+nms: None
+
+# 性能与加速
+cache: disk
+workers: 8
+amp: fp16
+compile: True
+channels_last: None
+deterministic: False
+seed: 42
+
+# 数据与尺寸策略
+# single_cls: False
+# classes: None
+rect: False
+multi_scale: 0.0
+close_mosaic: 10
+
+# 高分辨率切片
+tile: 640
+
+# 实例分割专属参数
+overlap_mask: True
+mask_ratio: 4
+
+# 优化器
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+momentum: 0.9
+cos_lr: False
+nbs: 64
+
+# 预热策略
+warmup_epochs: 3.0
+# warmup_momentum: 0.8 # Adam 系列优化器固定为 0.9，有无设置均无影响
+warmup_bias_lr: 0.0 # Adam 系列优化器会强制归 0 ，有无设置均无影响
+
+# 损失函数权重
+box: 7.5
+cls: 0.5
+cls_pw: 0.0
+dfl: 1 # YOLO26不使用DFL，采用归一化边界框距离的 L1 损失
+
+# 正则化
+weight_decay: 0.0005
+dropout: 0.0
+# ==========================================
+# 🧩 3. 数据增强
+# ==========================================
+
+# 色彩空间增强
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+
+# 几何变换
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+bgr: 0.0
+mosaic: 0.0
+mixup: 0.0
+cutmix: 0.0
+
+# Copy-Paste 增强
+copy_paste: 0.3
+copy_paste_mode: "flip"
+
+# 分类专用增强
+# auto_augment: randaugment
+# erasing: 0.4
+
+# 高级增强功能
+augmentations: None

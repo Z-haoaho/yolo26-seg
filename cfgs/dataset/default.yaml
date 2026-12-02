@@ -1,0 +1,9 @@
+train: ../../assets/data/grapes/images/train
+val: ../../assets/data/grapes/images/val
+test: ../../assets/data/grapes/images/test
+
+nc: 3
+names:
+  0: Kyoho
+  1: ShineMuscat
+  2: SummerBlack

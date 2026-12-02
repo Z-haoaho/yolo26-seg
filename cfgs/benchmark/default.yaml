@@ -1,0 +1,9 @@
+model: runs/segment/Grapes_Optimization/yolo26n-seg_tiles_baseline/weights/best.pt
+data: cfgs/dataset/grapes.yaml
+format: onnx
+device: cpu
+imgsz: 640
+tile: 640
+split: val
+max_det: 1000
+simplify: false
